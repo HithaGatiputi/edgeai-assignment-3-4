@@ -68,7 +68,7 @@ from your own models, and `INFO` shows which model the board is running.
    The notebook also runs in **Google Colab** (upload it and `team_motion.py`). Download the
    `.npz` files it saves; the board steps need them on your laptop.
 2. Arduino IDE with **esp32 by Espressif Systems 3.x**. No extra library: ESP-NN comes with it.
-3. Open `doorbell_gesture/doorbell_gesture.ino`. In **Tools**, set:
+3. Open `doorbell_gesture/doorbell_gesture.ino`. In **Tools**, set:.ven
    - Board: **ESP32S3 Dev Module**
    - USB CDC On Boot: **Enabled**
    - PSRAM: **OPI PSRAM**
