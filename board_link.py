@@ -82,9 +82,15 @@ class Board:
         out = []
         for i, w in enumerate(windows):
             w = np.asarray(w, dtype="<i2")
-            self.s.write(frame("D", i, w.tobytes()))
+            pkt = frame("D", i, w.tobytes())
+            for off in range(0, len(pkt), 128):
+                self.s.write(pkt[off:off + 128])
+                self.s.flush()
+                time.sleep(0.001)
             kind, seq, p = self._read_frame()
-            if kind != "P" or seq != i: raise IOError(f"expected prediction {i}, got {kind} {seq}")
+            if kind != "P" or seq != i:
+                extra = f" ({p.decode(errors='replace')})" if kind == "S" else ""
+                raise IOError(f"expected prediction {i}, got {kind} {seq}{extra}")
             us, cls, n = struct.unpack("<IBB", p[4:10])
             out.append(dict(cls=cls, us=us, scores=list(struct.unpack(f"<{n}f", p[10:10 + 4 * n]))))
         self.s.write(frame("E", len(windows)))
